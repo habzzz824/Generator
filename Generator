@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pet Generator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Baloo 2', cursive;
+    background: url('https://i.imgur.com/rD0sMC7.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #59d9f3;
+    text-align: center;
+    padding: 10px;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    color: #3ceefd;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 10px 0 20px;
+    color: #28aae3;
+  }
+
+  /* Input field */
+  input[type="text"] {
+    width: 80%;
+    max-width: 300px;
+    padding: 10px 15px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    border: 2px solid #00cfff;
+    outline: none;
+    margin-bottom: 20px;
+    color: grey;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus {
+    border-color: #3df7ff;
+    color: #000;
+  }
+
+  /* Grid pet container */
+  .pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 25px;
+  }
+
+  /* Pet boxes */
+  .pet-box {
+    background: rgba(0, 255, 255, 0.15);
+    border-radius: 15px;
+    border: 2px solid #00f0ff;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow:
+      0 0 10px #00f0ff,
+      inset 0 0 10px #00f0ff;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    user-select: none;
+  }
+  .pet-box:hover {
+    box-shadow:
+      0 0 25px #1affff,
+      inset 0 0 25px #1affff;
+    border-color: #1affff;
+  }
+  .pet-box.selected {
+    box-shadow:
+      0 0 30px #00bfff,
+      inset 0 0 30px #00bfff;
+    border-color: #00bfff;
+    background: rgba(15, 140, 255, 0.25);
+  }
+
+  /* Pet image */
+  .pet-box img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Pet name with emoji */
+  .pet-name {
+    margin-top: 8px;
+    color: #b0eaff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+
+  /* Button */
+  button {
+    background-color: #00bcd4;
+    color: #000;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 10px 35px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #00bcd4;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    user-select: none;
+  }
+  button:hover {
+    background-color: #02a3be;
+    color: white;
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 450px) {
+    input[type="text"] {
+      width: 95%;
+    }
+    .pet-grid {
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    button {
+      font-size: 1.1rem;
+      padding: 10px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🌱 Grow-A-Garden</h1>
+<h2>✨ Pet Generator ✨</h2>
+<input type="text" id="username" placeholder="Enter your Roblox Username" />
+
+<div class="pet-grid" id="petGrid">
+  <!-- Pet lama -->
+  <div class="pet-box" data-pet="Dragon Fly" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/d/d3/Dragonfly_model.png" alt="Dragon Fly" />
+    <div class="pet-name">🐉 Dragon Fly</div>
+  </div>
+
+  <div class="pet-box" data-pet="Kitsune" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/trade-plants-data/images/1/19/KitsuneRender.png" alt="Kitsune" />
+    <div class="pet-name">🦊 Kitsune</div>
+  </div>
+
+  <div class="pet-box" data-pet="Mimic Octopus" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/trade-plants-data/images/a/a3/Mimic_octopus_render.png" alt="Mimic Octopus" />
+    <div class="pet-name">🐙 Mimic Octopus</div>
+  </div>
+
+  <div class="pet-box" data-pet="T-Rex" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/trade-plants-data/images/e/e7/T-Rex_render.png" alt="T-Rex" />
+    <div class="pet-name">🦖 T-Rex</div>
+  </div>
+
+  <div class="pet-box" data-pet="Raccoon" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/trade-plants-data/images/e/ef/Raccoon_rendered.png" alt="Raccoon" />
+    <div class="pet-name">🦝 Raccoon</div>
+  </div>
+
+  <div class="pet-box" data-pet="Butterfly" tabindex="0">
+    <img src="https://static.wikia.nocookie.net/trade-plants-data/images/3/31/Butterfly_rendered.png" alt="Butterfly" />
+    <div class="pet-name">🦋 Butterfly</div>
+  </div>
+
+  <!-- Pet baru -->
+  <div class="pet-box" data-pet="Pixel Butterfly" tabindex="0">
+    <img src="pet1.png" alt="Pixel Butterfly" />
+    <div class="pet-name">🦋 Pixel Butterfly</div>
+  </div>
+
+  <div class="pet-box" data-pet="Pixel Raccoon" tabindex="0">
+    <img src="pet2.png" alt="Pixel Raccoon" />
+    <div class="pet-name">🦝 Pixel Raccoon</div>
+  </div>
+
+  <div class="pet-box" data-pet="Pixel T-Rex" tabindex="0">
+    <img src="pet3.png" alt="Pixel T-Rex" />
+    <div class="pet-name">🦖 Pixel T-Rex</div>
+  </div>
+
+  <div class="pet-box" data-pet="Pixel Octopus" tabindex="0">
+    <img src="pet4.png" alt="Pixel Octopus" />
+    <div class="pet-name">🐙 Pixel Octopus</div>
+  </div>
+
+  <div class="pet-box" data-pet="Pixel Kitsune" tabindex="0">
+    <img src="pet5.png" alt="Pixel Kitsune" />
+    <div class="pet-name">🦊 Pixel Kitsune</div>
+  </div>
+
+  <div class="pet-box" data-pet="Golden Firefly" tabindex="0">
+    <img src="pet6.png" alt="Golden Firefly" />
+    <div class="pet-name">✨ Golden Firefly</div>
+  </div>
+</div>
+
+<button id="generateBtn">Generate</button>
+
+<script>
+  const petBoxes = document.querySelectorAll('.pet-box');
+  let selectedPet = null;
+
+  petBoxes.forEach(box => {
+    box.addEventListener('click', () => {
+      petBoxes.forEach(p => p.classList.remove('selected'));
+      box.classList.add('selected');
+      selectedPet = box.getAttribute('data-pet');
+    });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        box.click();
+      }
+    });
+  });
+
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    const username = document.getElementById('username').value.trim();
+    if (!username) {
+      alert('Please enter your Roblox Username.');
+      return;
+    }
+    if (!selectedPet) {
+      alert('Please select a pet.');
+      return;
+    }
+    alert(`Username: ${username}\nPet: ${selectedPet}\n\nPet generated successfully!`);
+  });
+</script>
+
+</body>
+</html>
